@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIS Muhammadiyah 2 Cipayung | Madrasah Berkemajuan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+            scroll-behavior: smooth;
+        }
+
+        /* Animasi Scroll */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section, .card, .prestasi-item, .galeri-item {
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(15, 59, 44, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.6rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            transition: transform 0.2s;
+        }
+
+        .logo img:hover {
+            transform: scale(1.02);
+        }
+
+        .logo-text h1 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: #0f3b2c;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 600;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0f3b2c;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: #0f3b2c;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: #0f3b2c;
+            margin: 3px 0;
+            transition: 0.2s;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0f3b2c 0%, #1a5d45 100%);
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 73px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at 30% 50%, rgba(251, 191, 36, 0.08), transparent 60%);
+            animation: slowMove 20s infinite;
+        }
+
+        @keyframes slowMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5%, -5%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin: 0.5rem 0 1.5rem;
+        }
+
+        .hero-motto {
+            background: rgba(0,0,0,0.35);
+            backdrop-filter: blur(4px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-left: 3px solid #fbbf24;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats span {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+        }
+
+        /* Section */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-light {
+            background: linear-gradient(120deg, #f9fbfd 0%, #f1f5f9 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            background: #e8f0e9;
+            color: #0f3b2c;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .title-line {
+            width: 60px;
+            height: 3px;
+            background: #fbbf24;
+            margin: 0.8rem auto 0;
+            border-radius: 3px;
+        }
+
+        /* Grid & Card */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 2rem;
+            border: 1px solid #e2edf2;
+            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: #cbdde4;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: #0f3b2c;
+            margin-bottom: 1rem;
+        }
+
+        /* Prestasi */
+        .prestasi-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .prestasi-item {
+            background: #ffffff;
+            border-radius: 100px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            border: 1px solid #e0ecef;
+            transition: all 0.3s ease;
+        }
+
+        .prestasi-item:hover {
+            background: #fefaf0;
+            border-color: #fbbf24;
+            transform: translateX(8px);
+        }
+
+        .prestasi-icon {
+            width: 48px;
+            height: 48px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fbbf24;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .prestasi-item a {
+            transition: all 0.2s;
+        }
+
+        .prestasi-item a:hover {
+            background: #fbbf24 !important;
+            color: #0f3b2c !important;
+        }
+
+        /* Galeri */
+        .galeri-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .galeri-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .galeri-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.12);
+        }
+
+        .galeri-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .galeri-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .galeri-caption {
+            padding: 0.8rem;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2c4a3e;
+            background: #fefaf5;
+            border-top: 1px solid #eef2f0;
+        }
+
+        /* Foto Kepsek */
+        .foto-kepsek {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .foto-kepsek img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fbbf24;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .foto-kepsek img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Kontak */
+        .kontak-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .kontak-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0eef3;
+            transition: 0.2s;
+        }
+
+        .kontak-item:hover {
+            border-bottom-color: #fbbf24;
+            padding-left: 0.5rem;
+        }
+
+        .kontak-icon {
+            width: 48px;
+            height: 48px;
+            background: #eef3f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0f3b2c;
+            font-size: 1.2rem;
+        }
+
+        /* Tombol Print */
+        .print-btn-container {
+            text-align: right;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-print {
+            background: #0f3b2c;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.8rem;
+        }
+
+        .btn-print:hover {
+            background: #fbbf24;
+            color: #0f3b2c;
+        }
+
+        @media print {
+            .navbar, .back-to-top, .btn-print, .btn-print-container {
+                display: none !important;
+            }
+            .hero {
+                margin-top: 0;
+                min-height: 40vh;
+            }
+            .card, .prestasi-item, .galeri-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            body {
+                background: white;
+            }
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: #0f3b2c;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #fbbf24;
+            color: #0f3b2c;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a1f18;
+            color: #cddfd9;
+            text-align: center;
+            padding: 3rem 0 2rem;
+            border-top: 1px solid #204434;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem 2rem;
+                gap: 1rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .grid-2, .kontak-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .galeri-grid {
+                grid-template-columns: 1fr;
+            }
+            .prestasi-item {
+                flex-direction: column;
+                text-align: center;
+                border-radius: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <img src="logo.MIS.jpeg" alt="Logo MIS Muhammadiyah 2" style="height: 45px; width: auto; border-radius: 12px;">
+            <div class="logo-text">
+                <h1>MIS MUHAMMADIYAH 2</h1>
+                <p>Cipayung • Depok</p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#profil">Profil</a></li>
+            <li><a href="#visi-misi">Visi & Misi</a></li>
+            <li><a href="#sambutan">Sambutan</a></li>
+            <li><a href="#prestasi">Prestasi</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+    <div class="container hero-content">
+        <div class="hero-badge"><i class="fas fa-star-of-life"></i> Madrasah Berkemajuan</div>
+        <h1>MIS MUHAMMADIYAH 2<br>CIPAYUNG</h1>
+        <h2>Kota Depok • Jawa Barat</h2>
+        <div class="hero-motto">
+            "MEMBENTUK GENERASI YANG BERAQIDAH, BERAKHLAQUL KARIMAH DAN UNGGUL DALAM PRESTASI"
+        </div>
+        <div class="hero-stats">
+            <span>📋 NPSN: 60709980</span>
+            <span>📅 Sejak 1967</span>
+            <span>⭐ Akreditasi B</span>
+        </div>
+    </div>
+</section>
+
+<!-- Tombol Cetak -->
+<div class="container print-btn-container">
+    <button class="btn-print" onclick="window.print();">🖨️ Cetak Halaman</button>
+</div>
+
+<!-- Profil -->
+<section id="profil" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Identitas</span>
+            <h2 class="section-title">Profil Madrasah</h2>
+            <div class="title-line"></div>
+        </div>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-landmark"></i></div>
+                <h3>Sejarah Singkat</h3>
+                <p style="color: #2c4a3e; margin-top: 0.5rem; line-height: 1.5;">MI Muhammadiyah 2 Cipayung berdiri sejak <strong>1967</strong> di bawah naungan Muhammadiyah Kota Depok. Hingga saat ini telah meluluskan kurang lebih <strong>58 angkatan</strong>.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-map-pin"></i></div>
+                <h3>Alamat & Kontak</h3>
+                <p style="color: #2c4a3e; margin-top: 0.5rem; line-height: 1.5;">Jl. Raya Cipayung No.55, Cipayung, Depok<br>📞 (021) 77884146<br>📱 PPDB: 0838-2236-1665 (Irani)<br>🆔 NSM: 111232760089 | NPSN: 60709980</p>
+            </div>
+        </div>
+        <div class="grid-3" style="margin-top: 2rem;">
+            <div class="card" style="text-align: center;"><div class="card-icon"><i class="fas fa-users"></i></div><h3>264</h3><p>Siswa Aktif</p></div>
+            <div class="card" style="text-align: center;"><div class="card-icon"><i class="fas fa-door-open"></i></div><h3>10</h3><p>Ruang Kelas</p></div>
+            <div class="card" style="text-align: center;"><div class="card-icon"><i class="fas fa-chalkboard-user"></i></div><h3>18</h3><p>Guru & Tendik</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Visi & Misi -->
+<section id="visi-misi" class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Tujuan</span>
+            <h2 class="section-title">Visi & Misi</h2>
+            <div class="title-line"></div>
+        </div>
+        <div class="grid-2">
+            <div class="card" style="background: #0f3b2c; color: white;">
+                <div class="card-icon" style="color: #fbbf24;"><i class="fas fa-eye"></i></div>
+                <h3 style="color: white;">Motto</h3>
+                <p style="margin-top: 0.75rem; font-style: italic; line-height: 1.4;">"MEMBENTUK GENERASI YANG BERAQIDAH, BERAKHLAQUL KARIMAH DAN UNGGUL DALAM PRESTASI"</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-list-check"></i></div>
+                <h3>Misi</h3>
+                <ul style="margin-top: 0.75rem; margin-left: 1.2rem; color: #2c4a3e; line-height: 1.6;">
+                    <li>Menerapkan Ibadah sesuai sunnah</li>
+                    <li>Membentuk pribadi kuat & berakhlak</li>
+                    <li>Membiasakan sosialisasi dengan wawasan ibadah</li>
+                    <li>Lulusan unggul ibadah & prestasi</li>
+                    <li>Hidup bersih, sehat, peduli lingkungan</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sambutan -->
+<section id="sambutan" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Kata Sambutan</span>
+            <h2 class="section-title">Sambutan Kepala Madrasah</h2>
+            <div class="title-line"></div>
+        </div>
+        <div class="card">
+            <div class="foto-kepsek">
+                <img src="foto.pak.saipudin.jpeg" alt="Saipudin, S.Pd.I" onerror="this.src='https://placehold.co/160x160/2d6a4f/white?text=Pak+Saipudin'">
+                <h3 style="margin-top: 0.8rem; color: #0f3b2c;">Saipudin, S.Pd.I</h3>
+                <p style="color: #4a6a5a;">Kepala MIS Muhammadiyah 2 Cipayung</p>
+                <p style="font-size: 0.8rem; color: #7c9c8c;">Menjabat mulai 1 Januari 2025 • Periode 4 tahun ke depan</p>
+            </div>
+            <p><strong>Bismillaahirrohmaanirrohiim.</strong><br><strong>Assalaamu'alaikum warohmatullaahi wabarokatuh.</strong></p>
+            <p>Bersyukur kepada Allah swt, dan bersholawat kepada nabi Muhammad saw. MI Muhammadiyah 2 Cipayung yang berdasarkan histori perjalanannya mulai berdiri sejak tahun 1967 sampai dengan sekarang dan telah meluluskan murid-muridnya kurang lebih 58 angkatan.</p>
+            <p>Adapun yang menjadi tujuan berdirinya MI Muhammadiyah 2 Cipayung sejak awal berdiri adalah untuk membantu pemerintah khususnya dalam bidang pendidikan dasar yang bukan hanya dalam bidang ilmu pengetahuan umum yang hal itu kebanyakan terjadi di lembaga pendidikan milik pemerintah dalam hal ini Kementerian Pendidikan Dasar dan Menengah (Kemendikdasmen).</p>
+            <p>MI Muhammadiyah 2 Cipayung dalam gerak langkah dan kebijakannya selalu berpedoman kepada apa yang menjadi kebijakan oleh Pimpinan Pusat Muhammadiyah khususnya melalui Majelis Pendidikan Dasar Dan Menengah dan Pesantren Non Formal (DikDasMen dan PNF), Kementerian Pendidikan Dasar dan Menengah (KeMenDikDasMen), serta Kementerian Agama (KeMenAg) Republik Indonesia.</p>
+            <p>MI Muhammadiyah 2 Cipayung memiliki Motto, <strong>"MEMBENTUK GENERASI YANG BERAQIDAH, BERAKHLAQUL KARIMAH DAN UNGGUL DALAM PRESTASI".</strong></p>
+            <p>Adapun yang menjadi Misinya adalah :</p>
+            <ol style="margin-left: 1.5rem; color: #2c4a3e; line-height: 1.6;">
+                <li>Menerapkan Ibadah sesuai sunnah Rasulullaah saw.</li>
+                <li>Membentuk pribadi yang kuat dan berakhlaqul karimah.</li>
+                <li>Membiasakan Bersosialisasi dan Beradaptasi dengan Wawasan Ibadah.</li>
+                <li>Mewujudkan Lulusan Madrasah Unggul dalam Beribadah dan Prestasi.</li>
+                <li>Membiasakan Hidup Bersih, Sehat, dan Peduli Terhadap Lingkungan.</li>
+            </ol>
+            <p><strong>Demikian sekapur sirih tentang MI Muhammadiyah 2 Cipayung.</strong></p>
+            <p><strong>Wassalamualaikum warahmatullahi wabarakatuh</strong></p>
+            <p style="margin-top: 1.5rem; border-top: 1px solid #e0ecef; padding-top: 1rem;"><strong>Kepala Madrasah</strong><br>Saipudin, S.Pd.I</p>
+        </div>
+    </div>
+</section>
+
+<!-- Prestasi -->
+<section id="prestasi" class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Pencapaian</span>
+            <h2 class="section-title">Prestasi Madrasah</h2>
+            <div class="title-line"></div>
+        </div>
+        <div class="prestasi-list">
+            <div class="prestasi-item">
+                <div class="prestasi-icon"><i class="fas fa-medal"></i></div>
+                <div>
+                    <strong>JUARA 1 TANDING PUTRI TINGKAT SD</strong><br>
+                   SISWI a.n NAURA ATHIFA RIVANI MENDAPATKAN PRESTASI DALAM AJANG PENCAK SILAT ANTAR PELAJAR DAN PERGURUAN TINGKAT NASIONAL "CIMANGGIS CUP"
+                    <br>
+                    <a href="https://drive.google.com/file/d/1RG_FC8zn5nN9MLeRWfyVwHNmfjJeX_GH/view?usp=sharing" target="_blank" style="display: inline-block; margin-top: 0.5rem; background: #0f3b2c; color: white; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; text-decoration: none;">
+                        <i class="fas fa-external-link-alt"></i> Lihat Bukti
+                    </a>
+                </div>
+            </div>
+            <div class="prestasi-item">
+                <div class="prestasi-icon"><i class="fas fa-trophy"></i></div>
+                <div>
+                    <strong>JUARA 2 TANDING KELAS PUTRA USIA DINI 2</strong><br>
+                    SISWA a.n M. RAFAEL MENDAPATKAN PRESTASI DALAM AJANG PENCAK SILAT ANTAR PELAJAR DAN PERGURUAN TINGKAT NASIONAL "CIMANGGIS CUP"
+                    <br>
+                    <a href="https://drive.google.com/file/d/1gwZ_CFi_ePJsy0JqLxsbTRgZNRqFc-DW/view?usp=sharing" target="_blank" style="display: inline-block; margin-top: 0.5rem; background: #0f3b2c; color: white; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; text-decoration: none;">
+                        <i class="fas fa-external-link-alt"></i> Lihat Bukti
+                    </a>
+                </div>
+            </div>
+            <div class="prestasi-item">
+                <div class="prestasi-icon"><i class="fas fa-award"></i></div>
+                <div>
+                    <strong>JUARA 1 TANDING KELAS UNDER PUTRI TINGKAT USIA DINI</strong><br>
+                   SISWI a.n NAURA ATHIFA RIVANI MENDAPATKAN PRESTASI PADA KEJUARAAN PENCAK SILAT "TAPAK SUCI CHAMPIONSHIP 1 KOTA DEPOK"
+                    <br>
+                    <a href="https://drive.google.com/file/d/1RG_FC8zn5nN9MLeRWfyVwHNmfjJeX_GH/view?usp=sharing" target="_blank" style="display: inline-block; margin-top: 0.5rem; background: #0f3b2c; color: white; padding: 0.2rem 0.8rem; border-radius: 20px; font-size: 0.7rem; text-decoration: none;">
+                        <i class="fas fa-external-link-alt"></i> Lihat Bukti
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Galeri -->
+<section id="galeri" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Dokumentasi</span>
+            <h2 class="section-title">Galeri Kegiatan dan Fasilitas Sekolah</h2>
+            <div class="title-line"></div>
+        </div>
+        <div class="galeri-grid">
+            <div class="galeri-item">
+                <img src="kbm.mim.jpeg" alt="Kegiatan Belajar Mengajar" loading="lazy" onerror="this.src='https://placehold.co/400x220/e9f5e9/1b5e3f?text=KBM'">
+                <div class="galeri-caption">📸 KBM (Kegiatan Belajar dan Mengajar)</div>
+            </div>
+            <div class="galeri-item">
+                <img src="silat.jpeg" alt="Tapak Suci Pencak Silat" loading="lazy" onerror="this.src='https://placehold.co/400x220/e9f5e9/1b5e3f?text=Tapak+Suci'">
+                <div class="galeri-caption">📸 Tapak Suci (Pencak Silat)</div>
+            </div>
+            <div class="galeri-item">
+                <img src="KEGIATAN.upacara.jpg" alt="Kegiatan Upacara" loading="lazy" onerror="this.src='https://placehold.co/400x220/e9f5e9/1b5e3f?text=Upacara'">
+                <div class="galeri-caption">📸 Kegiatan Upacara Bendera</div>
+            </div>
+            <div class="galeri-item">
+                <img src="gedung.sekolah.jpeg" alt="Gedung Sekolah" loading="lazy" onerror="this.src='https://placehold.co/400x220/e9f5e9/1b5e3f?text=Gedung'">
+                <div class="galeri-caption">📸 Gedung MIS Muhammadiyah 2</div>
+            </div>
+            <div class="galeri-item">
+                <img src="HW.jpeg" alt="Graha Hizbul Wathan" loading="lazy" onerror="this.src='https://placehold.co/400x220/e9f5e9/1b5e3f?text=HW'">
+                <div class="galeri-caption">📸 Graha Hizbul Wathan (HW)</div>
+            </div>
+            <div class="galeri-item">
+                <img src="futsal.jpeg" alt="Ekskul Futsal" loading="lazy" onerror="this.src='https://placehold.co/400x220/e9f5e9/1b5e3f?text=Futsal'">
+                <div class="galeri-caption">📸 Ekskul Futsal</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Kontak -->
+<section id="kontak" class="section section-light">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Hubungi Kami</span>
+            <h2 class="section-title">Kontak & Lokasi</h2>
+            <div class="title-line"></div>
+        </div>
+        <div class="kontak-grid">
+            <div>
+                <div class="kontak-item"><div class="kontak-icon"><i class="fas fa-phone-alt"></i></div><div><strong>Telepon</strong><br>(021) 77884146</div></div>
+                <div class="kontak-item"><div class="kontak-icon"><i class="fab fa-whatsapp"></i></div><div><strong>Info PPDB</strong><br>0838-2236-1665 (Irani)</div></div>
+                <div class="kontak-item"><div class="kontak-icon"><i class="fas fa-envelope"></i></div><div><strong>Email</strong><br>mis.muh2cipayung@sch.id</div></div>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Alamat</h3>
+                <p style="color: #2c4a3e; line-height: 1.5;">Jl. Raya Cipayung No.55, Kec. Cipayung, Kota Depok, Jawa Barat 16436</p>
+                <a href="https://maps.google.com/?q=Jl.+Raya+Cipayung+No.55+Depok" target="_blank" style="display: inline-block; margin-top: 1rem; background: #0f3b2c; color: white; padding: 0.6rem 1.2rem; border-radius: 40px; text-decoration: none;">🗺️ Buka Google Maps</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 MIS Muhammadiyah 2 Cipayung</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">NSM: 111232760089 | NPSN: 60709980 | Sejak 1967</p>
+        <p style="margin-top: 0.3rem; font-size: 0.7rem;">264 Siswa • 18 Guru • 10 Ruang Kelas</p>
+    </div>
+</footer>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+        
+        // Back to top button
+        const backBtn = document.getElementById('backToTop');
+        if (window.scrollY > 300) {
+            backBtn.classList.add('show');
+        } else {
+            backBtn.classList.remove('show');
+        }
+    });
+
+    // Hamburger menu
+    document.querySelector('.hamburger').addEventListener('click', function() {
+        document.querySelector('.nav-menu').classList.toggle('active');
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+                document.querySelector('.nav-menu').classList.remove('active');
+            }
+        });
+    });
+
+    // Back to top functionality
+    document.getElementById('backToTop').addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+</body>
+</html>
